@@ -29,7 +29,7 @@
 <script>
 const copy={zh:{back:'返回设置',favorites:'☆ 收藏夹',saved:'★ 收藏夹',empty:'还没有收藏地点或店铺',remove:'取消收藏',map:'Naver 地图',added:'已加入收藏夹',removed:'已取消收藏'},ko:{back:'설정으로',favorites:'☆ 즐겨찾기',saved:'★ 즐겨찾기',empty:'저장한 장소나 가게가 없습니다',remove:'저장 취소',map:'네이버 지도',added:'즐겨찾기에 저장했습니다',removed:'즐겨찾기를 취소했습니다'},en:{back:'Back to settings',favorites:'☆ Favorites',saved:'★ Favorites',empty:'No saved places or shops yet',remove:'Remove',map:'Naver Maps',added:'Added to favorites',removed:'Removed from favorites'}};
 let lang='zh',trip=null,memoryFavorites=[];
-try{const raw=new URLSearchParams(location.search).get('trip')||localStorage.getItem('seoulTripResult');trip=raw?JSON.parse(raw):null}catch{}
+try{const stored=localStorage.getItem('seoulTripResult');const query=new URLSearchParams(location.search).get('trip');const raw=stored||(query&&query!=='latest'?query:null);trip=raw?JSON.parse(raw):null}catch{}
 if(trip){lang=trip.lang||'zh';document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.getElementById('routeTitle').textContent=trip.title||'';document.getElementById('routeTotal').textContent=trip.total||'';document.getElementById('totalCopy').textContent=trip.total||'';document.getElementById('stops').innerHTML=trip.stopsHtml||'';document.title=trip.title||'Seoul Trip'}
 const labels=copy[lang]||copy.zh;
 document.getElementById('backButton').textContent=labels.back;
